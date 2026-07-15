@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <meta
+      name="description"
+      content="Marco e Sara rinnovano le loro promesse — sabato 26 settembre 2026 a Roma."
+    />
+    <title>Marco & Sara — 26 settembre 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <canvas class="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-drift" aria-hidden="true">
+      <span style="--x: 7%; --size: 9px; --delay: -3s; --duration: 18s; --sway: 34px"></span>
+      <span style="--x: 18%; --size: 6px; --delay: -14s; --duration: 23s; --sway: -28px"></span>
+      <span style="--x: 31%; --size: 11px; --delay: -8s; --duration: 26s; --sway: 44px"></span>
+      <span style="--x: 45%; --size: 7px; --delay: -18s; --duration: 21s; --sway: -36px"></span>
+      <span style="--x: 58%; --size: 8px; --delay: -5s; --duration: 24s; --sway: 30px"></span>
+      <span style="--x: 69%; --size: 5px; --delay: -17s; --duration: 19s; --sway: -24px"></span>
+      <span style="--x: 81%; --size: 10px; --delay: -10s; --duration: 27s; --sway: 40px"></span>
+      <span style="--x: 92%; --size: 7px; --delay: -21s; --duration: 25s; --sway: -32px"></span>
+    </div>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__art" aria-hidden="true">
+          <svg class="red-thread" viewBox="0 0 1200 420" role="presentation">
+            <defs>
+              <filter id="thread-shadow" x="-15%" y="-20%" width="130%" height="150%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#5f1715" flood-opacity=".22" />
+              </filter>
+              <linearGradient id="thread-red" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7d211e" />
+                <stop offset=".38" stop-color="#b34439" />
+                <stop offset=".68" stop-color="#8e2924" />
+                <stop offset="1" stop-color="#a43b33" />
+              </linearGradient>
+            </defs>
+
+            <g class="thread-drawing" filter="url(#thread-shadow)">
+              <path class="thread thread--main" pathLength="1" d="M-30 252 C85 294 160 241 247 248 C333 255 391 296 476 265 C526 247 558 258 600 260 C642 258 680 276 738 265 C825 249 830 194 905 190 C981 186 1004 248 1230 228" />
+              <path class="thread thread--heart" pathLength="1" d="M600 260 C552 226 520 187 528 145 C535 110 578 109 600 152 C622 109 665 110 672 145 C680 187 648 226 600 260 Z" />
+              <path class="thread thread--knot" pathLength="1" d="M241 248 C205 223 219 198 251 213 C278 226 262 260 235 260 C208 260 207 230 232 221 C257 211 281 237 267 260" />
+              <path class="thread thread--knot thread--knot-right" pathLength="1" d="M906 190 C876 169 886 141 918 152 C947 163 936 197 908 201 C879 205 872 174 897 162 C925 149 954 175 941 200" />
+              <path class="thread thread--glint" pathLength="1" d="M-30 247 C86 288 164 236 248 243 C335 250 392 290 476 259" />
+            </g>
+
+            <g class="loose-fibres">
+              <path d="M387 284 C412 266 434 277 452 267" />
+              <path d="M743 273 C768 286 791 270 809 268" />
+              <path d="M998 221 C1022 207 1041 218 1066 213" />
+            </g>
+          </svg>
+
+          <span class="thread-petal thread-petal--one"></span>
+          <span class="thread-petal thread-petal--two"></span>
+          <span class="thread-petal thread-petal--three"></span>
+        </div>
+
+        <div class="hero__copy reveal">
+          <p class="eyebrow">26 · 09 · 2026</p>
+          <p class="hero__occasion">Rinnoviamo le nostre promesse</p>
+          <h1 id="hero-title"><span>Marco</span><i>&</i><span>Sara</span></h1>
+        </div>
+
+        <a class="scroll-cue" href="#invito" aria-label="Scopri l'invito">
+          <span>il nostro giorno</span>
+          <i aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <section class="invitation" id="invito" aria-labelledby="invitation-title">
+        <div class="invitation__inner">
+          <header class="intro reveal">
+            <p class="eyebrow">Cari amici,</p>
+            <h2 id="invitation-title">
+              siamo felici di condividere con voi la gioia di un nuovo e importante
+              momento del nostro cammino.
+            </h2>
+            <svg class="mini-thread" viewBox="0 0 170 45" aria-hidden="true">
+              <path pathLength="1" d="M2 24 C35 18 52 29 78 23 C87 21 89 11 84 8 C77 4 71 11 75 18 C81 28 95 28 102 20 C108 13 104 6 98 8 C91 10 91 19 97 24 C112 35 136 17 168 23" />
+            </svg>
+          </header>
+
+          <div class="events" aria-label="Programma della giornata">
+            <article class="event reveal">
+              <div class="event__marker" aria-hidden="true"><span>01</span></div>
+              <div class="event__content">
+                <p class="eyebrow">La cerimonia</p>
+                <h3>Parrocchia di Santa Melania</h3>
+                <p class="event__when">
+                  Sabato 26 settembre 2026<br />
+                  <strong>ore 17.30</strong>
+                  <span class="pending">da confermare</span>
+                </p>
+                <a
+                  class="place-link"
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x1325f3b500fbf6c5:0xca34aeebf0e2ff14?sa=X&amp;ved=1t:8290&amp;ictx=111"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="pin" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+                  </span>
+                  <span>Via Eschilo, 100<br />00125 Roma</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <div class="route" aria-hidden="true">
+              <i></i><span>♥</span><i></i>
+            </div>
+
+            <article class="event reveal">
+              <div class="event__marker" aria-hidden="true"><span>02</span></div>
+              <div class="event__content">
+                <p class="eyebrow">La festa</p>
+                <h3>Villa Cicognani</h3>
+                <p class="event__when">
+                  Ci ritroveremo per festeggiare insieme<br />
+                  <strong>alle 19.30</strong>
+                </p>
+                <a
+                  class="place-link"
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x1325f1749425c91b:0xd392e59e71b89fcc?sa=X&amp;ved=1t:8290&amp;ictx=111"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="pin" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+                  </span>
+                  <span>Via Carlo Albizzati, 19<br />00119 Roma</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="hourglass-section" aria-labelledby="time-title">
+        <div class="hourglass-stage reveal" aria-hidden="true">
+          <img
+            class="hourglass-illustration"
+            src="assets/hourglass-watercolor.jpg"
+            alt=""
+            width="1024"
+            height="1536"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="animated-sand" aria-hidden="true">
+            <i class="sand-thread"></i>
+            <span style="--grain-x: -2px; --grain-delay: 0s"></span>
+            <span style="--grain-x: 2px; --grain-delay: -.38s"></span>
+            <span style="--grain-x: -1px; --grain-delay: -.76s"></span>
+            <span style="--grain-x: 1px; --grain-delay: -1.12s"></span>
+            <span style="--grain-x: 0px; --grain-delay: -1.48s"></span>
+          </div>
+        </div>
+
+        <div class="hourglass-copy reveal">
+          <p class="eyebrow">Il nostro tempo insieme</p>
+          <h2 id="time-title">“Il tempo più bello<br />è quello condiviso.”</h2>
+        </div>
+      </section>
+
+      <section class="notes" aria-label="Indicazioni per gli invitati">
+        <article class="note reveal">
+          <span class="note__symbol" aria-hidden="true">✦</span>
+          <p class="eyebrow">Dress code</p>
+          <h2>Sentitevi liberi!</h2>
+        </article>
+        <article class="note note--gift reveal">
+          <span class="note__symbol" aria-hidden="true">♥</span>
+          <p class="eyebrow">Un piccolo desiderio</p>
+          <h2>Niente regali</h2>
+          <p>
+            Non c’è niente di cui abbiamo bisogno se non della vostra compagnia,
+            per rendere quel giorno ancora più speciale.
+          </p>
+        </article>
+      </section>
+
+      <footer class="closing">
+        <div class="closing__knot reveal" aria-hidden="true">
+          <svg viewBox="0 0 330 120">
+            <path pathLength="1" d="M0 69 C62 41 109 80 147 62 C170 51 176 19 158 15 C138 11 128 38 143 57 C164 84 197 84 215 59 C231 37 218 13 201 17 C183 21 185 47 205 61 C243 87 276 43 330 66" />
+          </svg>
+        </div>
+        <div class="closing__copy reveal">
+          <p>Non vediamo l’ora di avervi con noi</p>
+          <p class="signature"><span>Marco</span><i>&</i><span>Sara</span></p>
+          <p class="closing__date">Roma · 26 settembre 2026</p>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
