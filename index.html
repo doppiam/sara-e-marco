@@ -20,6 +20,7 @@
   </head>
   <body>
     <canvas class="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="page-botanical-bg" aria-hidden="true"></div>
     <div class="ambient-drift" aria-hidden="true">
       <span style="--x: 7%; --size: 9px; --delay: -3s; --duration: 18s; --sway: 34px"></span>
       <span style="--x: 18%; --size: 6px; --delay: -14s; --duration: 23s; --sway: -28px"></span>
@@ -35,33 +36,15 @@
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__art" aria-hidden="true">
-          <svg class="red-thread" viewBox="0 0 1200 420" role="presentation">
-            <defs>
-              <filter id="thread-shadow" x="-15%" y="-20%" width="130%" height="150%">
-                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#5f1715" flood-opacity=".22" />
-              </filter>
-              <linearGradient id="thread-red" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#7d211e" />
-                <stop offset=".38" stop-color="#b34439" />
-                <stop offset=".68" stop-color="#8e2924" />
-                <stop offset="1" stop-color="#a43b33" />
-              </linearGradient>
-            </defs>
-
-            <g class="thread-drawing" filter="url(#thread-shadow)">
-              <path class="thread thread--main" pathLength="1" d="M-30 252 C85 294 160 241 247 248 C333 255 391 296 476 265 C526 247 558 258 600 260 C642 258 680 276 738 265 C825 249 830 194 905 190 C981 186 1004 248 1230 228" />
-              <path class="thread thread--heart" pathLength="1" d="M600 260 C552 226 520 187 528 145 C535 110 578 109 600 152 C622 109 665 110 672 145 C680 187 648 226 600 260 Z" />
-              <path class="thread thread--knot" pathLength="1" d="M241 248 C205 223 219 198 251 213 C278 226 262 260 235 260 C208 260 207 230 232 221 C257 211 281 237 267 260" />
-              <path class="thread thread--knot thread--knot-right" pathLength="1" d="M906 190 C876 169 886 141 918 152 C947 163 936 197 908 201 C879 205 872 174 897 162 C925 149 954 175 941 200" />
-              <path class="thread thread--glint" pathLength="1" d="M-30 247 C86 288 164 236 248 243 C335 250 392 290 476 259" />
-            </g>
-
-            <g class="loose-fibres">
-              <path d="M387 284 C412 266 434 277 452 267" />
-              <path d="M743 273 C768 286 791 270 809 268" />
-              <path d="M998 221 C1022 207 1041 218 1066 213" />
-            </g>
-          </svg>
+          <img
+            class="thread-illustration"
+            src="assets/thread-heart-watercolor.jpg"
+            alt=""
+            width="1026"
+            height="430"
+            decoding="async"
+            fetchpriority="high"
+          />
 
           <span class="thread-petal thread-petal--one"></span>
           <span class="thread-petal thread-petal--two"></span>
@@ -80,6 +63,12 @@
         </a>
       </section>
 
+      <div class="thread-divider reveal" aria-hidden="true">
+        <svg viewBox="0 0 330 120">
+          <path pathLength="1" d="M0 69 C62 41 109 80 147 62 C170 51 176 19 158 15 C138 11 128 38 143 57 C164 84 197 84 215 59 C231 37 218 13 201 17 C183 21 185 47 205 61 C243 87 276 43 330 66" />
+        </svg>
+      </div>
+
       <section class="invitation" id="invito" aria-labelledby="invitation-title">
         <div class="invitation__inner">
           <header class="intro reveal">
@@ -95,7 +84,6 @@
 
           <div class="events" aria-label="Programma della giornata">
             <article class="event reveal">
-              <div class="event__marker" aria-hidden="true"><span>01</span></div>
               <div class="event__content">
                 <p class="eyebrow">La cerimonia</p>
                 <h3>Parrocchia di Santa Melania</h3>
@@ -124,7 +112,6 @@
             </div>
 
             <article class="event reveal">
-              <div class="event__marker" aria-hidden="true"><span>02</span></div>
               <div class="event__content">
                 <p class="eyebrow">La festa</p>
                 <h3>Villa Cicognani</h3>
@@ -149,6 +136,12 @@
           </div>
         </div>
       </section>
+
+      <div class="thread-divider reveal" aria-hidden="true">
+        <svg viewBox="0 0 330 120">
+          <path pathLength="1" d="M0 69 C62 41 109 80 147 62 C170 51 176 19 158 15 C138 11 128 38 143 57 C164 84 197 84 215 59 C231 37 218 13 201 17 C183 21 185 47 205 61 C243 87 276 43 330 66" />
+        </svg>
+      </div>
 
       <section class="hourglass-section" aria-labelledby="time-title">
         <div class="hourglass-stage reveal" aria-hidden="true">
@@ -176,6 +169,12 @@
           <h2 id="time-title">“Il tempo più bello<br />è quello condiviso.”</h2>
         </div>
       </section>
+
+      <div class="thread-divider reveal" aria-hidden="true">
+        <svg viewBox="0 0 330 120">
+          <path pathLength="1" d="M0 69 C62 41 109 80 147 62 C170 51 176 19 158 15 C138 11 128 38 143 57 C164 84 197 84 215 59 C231 37 218 13 201 17 C183 21 185 47 205 61 C243 87 276 43 330 66" />
+        </svg>
+      </div>
 
       <section class="notes" aria-label="Indicazioni per gli invitati">
         <article class="note reveal">

@@ -12,6 +12,8 @@
   --sans: "Montserrat", Arial, sans-serif;
   --pointer-x: 0;
   --pointer-y: 0;
+  --botanical-x: 0px;
+  --botanical-y: 0px;
 }
 
 * { box-sizing: border-box; }
@@ -47,7 +49,7 @@ a { color: inherit; }
 
 .ambient-canvas {
   position: fixed;
-  z-index: 0;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -55,9 +57,24 @@ a { color: inherit; }
   pointer-events: none;
 }
 
-.ambient-drift {
+.page-botanical-bg {
   position: fixed;
   z-index: 0;
+  inset: -8vh -3vw;
+  background:
+    linear-gradient(rgba(246, 241, 232, .4), rgba(246, 241, 232, .4)),
+    url("assets/botanical-paper.jpg") center / cover no-repeat;
+  opacity: .58;
+  mix-blend-mode: multiply;
+  transform: translate3d(var(--botanical-x), var(--botanical-y), 0) scale(1.06);
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.ambient-drift {
+  position: fixed;
+  z-index: 2;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
@@ -95,15 +112,15 @@ a { color: inherit; }
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
 }
 
-main { position: relative; z-index: 1; }
+main { position: relative; z-index: 3; }
 
 .eyebrow {
   margin: 0;
   color: var(--olive-dark);
   font-family: var(--sans);
-  font-size: .66rem;
+  font-size: clamp(.78rem, 1.2vw, .88rem);
   font-weight: 600;
-  letter-spacing: .23em;
+  letter-spacing: .18em;
   line-height: 1.6;
   text-transform: uppercase;
 }
@@ -122,7 +139,7 @@ main { position: relative; z-index: 1; }
   min-height: 100svh;
   overflow: hidden;
   display: grid;
-  grid-template-rows: minmax(330px, 53svh) 1fr;
+  grid-template-rows: clamp(220px, 35vw, 500px) 1fr;
   padding-bottom: 5.5rem;
 }
 
@@ -145,46 +162,22 @@ main { position: relative; z-index: 1; }
   place-items: center;
   width: 100%;
   border-bottom: 1px solid rgba(183, 154, 97, .18);
-  background:
-    linear-gradient(rgba(246, 241, 232, .08), rgba(246, 241, 232, .08)),
-    url("assets/hero-paper.jpg") center / cover no-repeat;
+  background: rgba(246, 241, 232, .36);
 }
 
-.red-thread {
-  width: max(920px, 100vw);
-  transform: translate3d(calc(var(--pointer-x) * 9px), calc(var(--pointer-y) * 6px), 0);
-  transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+.thread-illustration {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+  opacity: .96;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
 }
-
-.thread {
-  fill: none;
-  stroke: url(#thread-red);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-.thread--main { stroke-width: 7; animation: draw-line 3.3s .15s ease forwards; }
-.thread--heart { stroke-width: 6.5; animation: draw-line 1.7s 2.15s ease forwards; }
-.thread--knot { stroke-width: 6; animation: draw-line .95s 1.1s ease forwards; }
-.thread--knot-right { animation-delay: 1.65s; }
-.thread--glint {
-  stroke: rgba(255, 202, 181, .6);
-  stroke-width: 1.6;
-  animation: draw-line 2.5s .55s ease forwards;
-}
-
-.loose-fibres path {
-  fill: none;
-  stroke: rgba(118, 34, 30, .5);
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  animation: fibre-drift 5s ease-in-out infinite alternate;
-}
-
-.loose-fibres path:nth-child(2) { animation-delay: -1.7s; }
-.loose-fibres path:nth-child(3) { animation-delay: -3.1s; }
 
 .thread-petal {
   position: absolute;
@@ -275,17 +268,6 @@ main { position: relative; z-index: 1; }
   padding: clamp(5rem, 9vw, 7.5rem) 1.5rem clamp(5.5rem, 10vw, 8rem);
 }
 
-.invitation::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("assets/botanical-paper.jpg") top center / 100% auto repeat-y;
-  opacity: .62;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  animation: botanical-breathe 16s ease-in-out infinite alternate;
-}
-
 .invitation::after {
   content: "";
   position: absolute;
@@ -313,7 +295,7 @@ main { position: relative; z-index: 1; }
 }
 
 .mini-thread { width: 10.5rem; margin: 2rem auto 0; }
-.mini-thread path, .closing__knot path {
+.mini-thread path, .thread-divider path, .closing__knot path {
   fill: none;
   stroke: var(--red);
   stroke-width: 1.8;
@@ -322,57 +304,38 @@ main { position: relative; z-index: 1; }
   stroke-dashoffset: 1;
 }
 
-.is-visible .mini-thread path, .closing__knot.is-visible path {
+.is-visible .mini-thread path,
+.thread-divider.is-visible path,
+.closing__knot.is-visible path {
   animation: draw-line 2s .55s ease forwards;
 }
 
-.events { position: relative; }
-
-.events::before {
-  content: "";
-  position: absolute;
-  top: 2rem;
-  bottom: 2rem;
-  left: 3.75rem;
-  width: 1px;
-  background: linear-gradient(transparent, rgba(183, 154, 97, .42) 12%, rgba(183, 154, 97, .42) 88%, transparent);
+.thread-divider {
+  position: relative;
+  z-index: 4;
+  width: min(72vw, 300px);
+  height: 84px;
+  margin: -42px auto;
+  pointer-events: none;
 }
+
+.thread-divider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.thread-divider path { stroke-width: 2.2; }
+
+.events { position: relative; }
 
 .event {
   position: relative;
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: clamp(1.5rem, 4vw, 3.1rem);
+  width: min(100%, 480px);
+  margin: 0 auto;
 }
 
-.event__marker {
-  z-index: 1;
-  display: grid;
-  width: 7.5rem;
-  height: 7.5rem;
-  place-items: center;
-  border: 1px solid rgba(183, 154, 97, .28);
-  border-radius: 50%;
-  background: rgba(246, 241, 232, .88);
-}
-
-.event__marker::before {
-  content: "";
-  position: absolute;
-  width: 5.9rem;
-  height: 5.9rem;
-  border: 1px dashed rgba(116, 120, 90, .24);
-  border-radius: 50%;
-  animation: orbit-spin 24s linear infinite;
-}
-
-.event__marker span {
-  color: var(--gold);
-  font-size: 2.2rem;
-  font-style: italic;
-}
-
-.event__content { padding-top: 1rem; }
+.event__content { padding-top: 0; }
 
 .event h3 {
   margin: .45rem 0 1.15rem;
@@ -451,9 +414,9 @@ main { position: relative; z-index: 1; }
   display: flex;
   align-items: center;
   gap: 1rem;
-  width: calc(100% - 7.5rem);
-  margin: clamp(3rem, 5vw, 4.5rem) 0 clamp(3rem, 5vw, 4.5rem) 7.5rem;
-  padding-left: clamp(1.5rem, 4vw, 3.1rem);
+  width: min(74%, 420px);
+  margin: clamp(3rem, 5vw, 4.5rem) auto;
+  padding-left: 0;
   color: var(--red);
 }
 
@@ -613,7 +576,6 @@ main { position: relative; z-index: 1; }
 }
 
 @keyframes draw-line { to { stroke-dashoffset: 0; } }
-@keyframes fibre-drift { to { transform: translate(7px, -3px); opacity: .32; } }
 @keyframes petal-float {
   0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
   14% { opacity: .7; }
@@ -627,12 +589,8 @@ main { position: relative; z-index: 1; }
   88% { opacity: .28; }
   100% { opacity: 0; transform: translate3d(var(--sway), 112vh, 0) rotate(340deg); }
 }
-@keyframes botanical-breathe {
-  to { transform: scale(1.012); opacity: .7; }
-}
 @keyframes scroll-line { 0% { transform: translateY(-120%); } 50%, 100% { transform: translateY(170%); } }
 @keyframes heart-beat { 0%, 84%, 100% { transform: scale(1); } 89% { transform: scale(1.2); } 94% { transform: scale(.97); } }
-@keyframes orbit-spin { to { transform: rotate(360deg); } }
 @keyframes sand-stream-move { to { background-position-y: 8px; } }
 @keyframes illustrated-grain {
   0% { opacity: 0; transform: translate3d(var(--grain-x), -4px, 0) scale(.6); }
@@ -645,25 +603,34 @@ main { position: relative; z-index: 1; }
 @media (max-width: 720px) {
   body::before { inset: 5px; }
 
-  .hero { grid-template-rows: minmax(300px, 46svh) 1fr; }
-  .red-thread { width: 900px; }
+  .page-botanical-bg {
+    inset: -6vh -7vw;
+    opacity: .52;
+  }
+
+  .hero { grid-template-rows: clamp(250px, 32svh, 290px) 1fr; }
+  .thread-illustration {
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
   .hero__copy { padding: 3.4rem 1rem 3rem; }
   .hero h1 { flex-direction: column; gap: .08rem; font-size: clamp(4.1rem, 20vw, 5.5rem); line-height: .65; }
   .hero h1 i { margin: .3rem 0 .22rem; font-size: .28em; }
   .hero::after { right: -7rem; bottom: 12%; }
 
   .invitation { padding-inline: 1rem; }
-  .invitation::before { opacity: .48; }
   .invitation::after { background: linear-gradient(90deg, transparent, rgba(246, 241, 232, .84) 18% 82%, transparent); }
 
-  .events::before { left: 1.9rem; }
-  .event { grid-template-columns: 3.8rem 1fr; gap: .85rem; }
-  .event__marker { width: 3.8rem; height: 3.8rem; }
-  .event__marker::before { width: 3rem; height: 3rem; }
-  .event__marker span { font-size: 1.45rem; }
-  .event__content { padding-top: .55rem; }
-  .route { width: calc(100% - 3.8rem); margin-left: 3.8rem; padding-left: .85rem; }
-  .place-link { gap: .65rem; font-size: .61rem; }
+  .event__content {
+    padding-top: .55rem;
+    text-align: center;
+  }
+  .route { width: min(78%, 360px); margin-inline: auto; padding-left: 0; }
+  .place-link {
+    gap: .65rem;
+    margin-inline: auto;
+    font-size: .61rem;
+  }
 
   .hourglass-stage { width: min(100%, 430px); }
 
@@ -676,12 +643,6 @@ main { position: relative; z-index: 1; }
 }
 
 @media (max-width: 390px) {
-  .event { grid-template-columns: 3.25rem 1fr; gap: .65rem; }
-  .events::before { left: 1.625rem; }
-  .event__marker { width: 3.25rem; height: 3.25rem; }
-  .event__marker::before { width: 2.55rem; height: 2.55rem; }
-  .event__marker span { font-size: 1.2rem; }
-  .route { width: calc(100% - 3.25rem); margin-left: 3.25rem; padding-left: .65rem; }
   .event h3 { font-size: 2rem; }
   .pin { width: 1.85rem; height: 1.85rem; }
 }
@@ -694,6 +655,7 @@ main { position: relative; z-index: 1; }
     transition-duration: .01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
-  .thread, .mini-thread path, .closing__knot path { stroke-dashoffset: 0; }
+  .mini-thread path, .thread-divider path, .closing__knot path { stroke-dashoffset: 0; }
+  .page-botanical-bg { transform: scale(1.06); transition: none; }
   .ambient-canvas, .ambient-drift { display: none; }
 }

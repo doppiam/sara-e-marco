@@ -79,6 +79,7 @@ class AmbientField {
 
     const count = this.width < 720 ? 30 : 54;
     this.particles = Array.from({ length: count }, (_, index) => this.createParticle(index));
+    this.updateBotanicalPosition();
   }
 
   handlePointer(event) {
@@ -86,10 +87,22 @@ class AmbientField {
     this.pointer.y = event.clientY / this.height - 0.5;
     document.documentElement.style.setProperty("--pointer-x", this.pointer.x.toFixed(3));
     document.documentElement.style.setProperty("--pointer-y", this.pointer.y.toFixed(3));
+    this.updateBotanicalPosition();
   }
 
   handleScroll() {
     this.scroll = window.scrollY;
+    this.updateBotanicalPosition();
+  }
+
+  updateBotanicalPosition() {
+    const scrollRange = Math.max(document.documentElement.scrollHeight - this.height, 1);
+    const scrollProgress = Math.min(Math.max(this.scroll / scrollRange, 0), 1);
+    const x = this.pointer.x * -12;
+    const y = (scrollProgress - 0.5) * 38 + this.pointer.y * -6;
+
+    document.documentElement.style.setProperty("--botanical-x", `${x.toFixed(1)}px`);
+    document.documentElement.style.setProperty("--botanical-y", `${y.toFixed(1)}px`);
   }
 
   render(time) {
